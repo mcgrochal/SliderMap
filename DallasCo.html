@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Population Change Swipe Map</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script src="https://api.mapbox.com/mapbox-gl-js/v2.14.1/mapbox-gl.js"></script>
+<link href="https://api.mapbox.com/mapbox-gl-js/v2.14.1/mapbox-gl.css" rel="stylesheet" />
+<script src="https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-compare/v0.4.0/mapbox-gl-compare.js"></script>
+<link href="https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-compare/v0.4.0/mapbox-gl-compare.css" rel="stylesheet" />
+
+<style>
+  body { margin: 0; padding: 0; }
+  #comparison-container { position: absolute; top: 0; bottom: 0; width: 100%; }
+  .map { position: absolute; top: 0; bottom: 0; width: 100%; }
+</style>
+</head>
+<body>
+
+<div id="comparison-container">
+  <div id="before" class="map"></div>
+  <div id="after" class="map"></div>
+</div>
+
+<script>
+  mapboxgl.accessToken = 'pk.eyJ1IjoibWdyb2NoYWwiLCJhIjoiY21lcXY1NTQwMjUweDJtcHltaTZzbnh6biJ9.67eHofbtpBr1c_x-7flBJw'; // replace with your token
+
+  var beforeMap = new mapboxgl.Map({
+    container: 'before',
+    style: 'mapbox://styles/mgrochal/cmeqvbi6s00bq01s3bf1bhwiq', // your 2020 style URL
+    center: [-96.80, 32.77], // Portland example, update for your city
+    zoom: 9
+  });
+
+  var afterMap = new mapboxgl.Map({
+    container: 'after',
+    style: 'mapbox://styles/mgrochal/cmeqx7qve00ey01qnddv4azut', // your 2023 style URL
+    center: [-96.80, 32.77],
+    zoom: 9
+  });
+
+  new mapboxgl.Compare(beforeMap, afterMap, '#comparison-container', {});
+</script>
+
+</body>
+</html>
